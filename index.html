@@ -4,8 +4,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
+
 <title>LB Phone Fix</title>
+
+<meta name="theme-color" content="#1565c0">
+<meta name="description" content="LB Phone Fix - Mobile Phone Repair Service">
+
+<link rel="manifest" href="/LB-Phone-care/manifest.json">
 
 <style>
 *{box-sizing:border-box}
@@ -67,8 +72,7 @@ button{
 }
 </style>
 </head>
-<link rel="manifest" href="/LB-Phone-care/manifest.json">
-<meta name="theme-color" content="#1565c0">
+
 <body>
 
 <header>
@@ -248,265 +252,16 @@ function logout(){
  document.getElementById('password').value='';
  show('home');
 }
-</script>
-
-</bo
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
-<title>LB Phone Fix</title>
-
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;
- background:#0b1220;
- color:white;
- font-family:Arial,sans-serif;
-}
-header{
- background:#111e32;
- padding:22px 15px;
- text-align:center;
- border-bottom:2px solid #19c7f5;
-}
-header h1{color:#19c7f5;margin:0}
-header p{color:#9caec3}
-.container{max-width:550px;margin:auto;padding:15px}
-.card{
- background:#172438;
- padding:18px;
- border-radius:15px;
- margin:15px 0;
-}
-h3{color:#35d0ff}
-input,select{
- width:100%;
- padding:13px;
- margin:8px 0 15px;
- border:1px solid #34465d;
- border-radius:8px;
- background:#0e1929;
- color:white;
-}
-button{
- width:100%;
- padding:14px;
- margin:5px 0;
- border:0;
- border-radius:9px;
- background:#00b9e8;
- color:#071523;
- font-weight:bold;
- cursor:pointer;
-}
-.secondary{background:#34465d;color:white}
-.hidden{display:none}
-.price{
- color:#35e6a0;
- font-size:27px;
- font-weight:bold;
-}
-.small{color:#9caec3;font-size:13px}
-.line{
- display:flex;
- justify-content:space-between;
- padding:7px 0;
- border-bottom:1px solid #34465d;
-}
-</style>
-</head>
 
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function() {
-    navigator.serviceWorker.register(
-      "/LB-Phone-care/sw.js"
-    );
-  });
-}
-</script>
-<body>
-
-<header>
-<h1>LB PHONE FIX</h1>
-<p>Phone Repair & Parts Service</p>
-</header>
-
-<div class="container">
-
-<div class="card" id="home">
-<h3>Welcome to LB Phone Fix</h3>
-<p>Phone Repair Quotation System</p>
-<button onclick="show('customer')">Customer</button>
-<button class="secondary" onclick="show('login')">Admin Login</button>
-</div>
-
-<div class="card hidden" id="login">
-<h3>Admin Login</h3>
-<input id="password" type="password" placeholder="Enter password">
-<button onclick="login()">Login</button>
-<button class="secondary" onclick="show('home')">Back</button>
-</div>
-
-<div class="card hidden" id="admin">
-<h3>Admin Dashboard</h3>
-
-<label>Phone Model</label>
-<input id="phone" placeholder="Example: iPhone 13">
-
-<label>Repair Service</label>
-<select id="service">
-<option>Screen Replacement</option>
-<option>Battery Replacement</option>
-<option>Charging Port Repair</option>
-<option>Camera Replacement</option>
-<option>Speaker Repair</option>
-<option>Other Repair</option>
-</select>
-
-<label>Parts Cost (RM)</label>
-<input id="parts" type="number" min="0" value="0">
-
-<label>Delivery Fee (RM)</label>
-<input id="delivery" type="number" min="0" value="0">
-
-<label>Labour Fee (RM)</label>
-<input id="labour" type="number" min="0" value="0">
-
-<label>Extra Cost (RM)</label>
-<input id="extra" type="number" min="0" value="0">
-
-<label>Profit (RM)</label>
-<input id="profit" type="number" min="0" value="0">
-
-<button onclick="calculate()">Calculate Price</button>
-
-<h3>Customer Total</h3>
-<div class="price" id="total">RM 0.00</div>
-
-<h3>Private Admin Cost</h3>
-<div id="details" class="small">No calculation yet</div>
-
-<button onclick="publish()">Publish Quotation</button>
-<button class="secondary" onclick="changePassword()">Change Password</button>
-<button class="secondary" onclick="logout()">Logout</button>
-</div>
-
-<div class="card hidden" id="customer">
-<h3>Customer Quotation</h3>
-
-<div class="line">
-<span>Phone Model</span>
-<strong id="cphone">-</strong>
-</div>
-
-<div class="line">
-<span>Repair Service</span>
-<strong id="cservice">-</strong>
-</div>
-
-<p>Estimated Repair Price</p>
-<div class="price" id="ctotal">RM 0.00</div>
-
-<p class="small" id="cstatus">
-Please contact us for a quotation.
-</p>
-
-<button class="secondary" onclick="show('home')">Back</button>
-</div>
-
-</div>
-
-<script>
-let adminPassword = "1234";
-let calculated = false;
-let quotation = null;
-
-function show(id){
- document.querySelectorAll('.card').forEach(
-  el=>el.classList.add('hidden')
- );
- document.getElementById(id).classList.remove('hidden');
-}
-
-function login(){
- if(document.getElementById('password').value === adminPassword){
-  document.getElementById('password').value="";
-  show('admin');
- }else{
-  alert('Incorrect password');
- }
-}
-
-function calculate(){
- const ids=['parts','delivery','labour','extra','profit'];
- const values={};
-
- for(const id of ids){
-  const field=document.getElementById(id);
-  const value=Number(field.value);
-  if(field.value.trim()==='' || !Number.isFinite(value) || value<0){
-   alert('Please enter valid costs');
-   return;
-  }
-  values[id]=value;
- }
-
- const total=Object.values(values).reduce((a,b)=>a+b,0);
-
- document.getElementById('total').innerText='RM '+total.toFixed(2);
-
- document.getElementById('details').innerHTML=
- '<div class="line"><span>Parts</span><b>RM '+values.parts.toFixed(2)+'</b></div>'+
- '<div class="line"><span>Delivery</span><b>RM '+values.delivery.toFixed(2)+'</b></div>'+
- '<div class="line"><span>Labour</span><b>RM '+values.labour.toFixed(2)+'</b></div>'+
- '<div class="line"><span>Extra</span><b>RM '+values.extra.toFixed(2)+'</b></div>'+
- '<div class="line"><span>Profit</span><b>RM '+values.profit.toFixed(2)+'</b></div>';
-
- quotation={
-  phone:document.getElementById('phone').value || 'Phone',
-  service:document.getElementById('service').value,
-  total:total
- };
-
- calculated=true;
-}
-
-function publish(){
- if(!calculated || !quotation){
-  alert('Calculate price first');
-  return;
- }
-
- document.getElementById('cphone').innerText=quotation.phone;
- document.getElementById('cservice').innerText=quotation.service;
- document.getElementById('ctotal').innerText='RM '+quotation.total.toFixed(2);
- document.getElementById('cstatus').innerText='Quotation available. Please contact LB Phone Fix to confirm.';
- alert('Quotation published on this device.');
-}
-
-function changePassword(){
- const old=prompt('Enter current password');
- if(old!==adminPassword){
-  alert('Incorrect password');
-  return;
- }
- const next=prompt('Enter new password (minimum 4 characters)');
- if(next && next.length>=4){
-  adminPassword=next;
-  alert('Password changed for this session.');
- }
-}
-
-function logout(){
- calculated=false;
- quotation=null;
- document.getElementById('password').value='';
- show('home');
+ window.addEventListener("load", function() {
+  navigator.serviceWorker.register("/LB-Phone-care/sw.js")
+   .catch(function(error) {
+    console.log("Service Worker error:", error);
+   });
+ });
 }
 </script>
 
-</bo
+</body>
+</html>
