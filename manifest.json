@@ -1,0 +1,12 @@
+
+{
+  "id": "/LB-Phone-care/",
+  "name": "LB Phone Fix",
+  "short_name": "LB Phone Fix",
+  "start_url": "/LB-Phone-care/",
+  "scope": "/LB-Phone-care/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#1565c0",
+  "background_color": "#ffffff"
+}
