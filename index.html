@@ -1,118 +1,201 @@
+
 <!DOCTYPE html>
-<html lang="my">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PhoneFix Malaysia</title>
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: #101827;
-  color: white;
-  padding: 15px;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:20px;
+  background:#101827;
+  color:white;
+  font-family:Arial,sans-serif;
 }
-.container {
-  max-width: 500px;
-  margin: auto;
-}
-h1 {color: #35d0ff;text-align:center}
-.card {
+.container{max-width:500px;margin:auto}
+h1{text-align:center;color:#35d0ff}
+.card{
   background:#1e293b;
-  padding:18px;
+  padding:20px;
   border-radius:14px;
-  margin-bottom:15px;
+  margin:15px 0;
 }
-input {
+input{
   width:100%;
-  padding:12px;
-  margin:7px 0 14px;
-  box-sizing:border-box;
-  border-radius:8px;
+  padding:13px;
+  margin:8px 0 15px;
   border:0;
+  border-radius:8px;
 }
-button {
+button{
   width:100%;
   padding:14px;
-  background:#00b9e8;
+  margin:5px 0;
   border:0;
-  border-radius:9px;
+  border-radius:8px;
+  background:#00b9e8;
   font-weight:bold;
 }
-.result {
-  color:#35e6a0;
-  font-size:20px;
-  font-weight:bold;
-}
+.secondary{background:#475569;color:white}
+.green{color:#35e6a0;font-size:23px}
+.hidden{display:none}
+label{color:#cbd5e1}
 </style>
 </head>
 <body>
 <div class="container">
-<h1>PhoneFix Malaysia</h1>
-<p style="text-align:center">Phone Repair & Parts Calculator</p>
 
-<div class="card">
-<h3>Repair Cost Calculator</h3>
+<h1>PhoneFix Malaysia</h1>
+<p style="text-align:center">Phone Repair Service</p>
+
+<div class="card" id="home">
+<h3>Select Mode</h3>
+<button onclick="show('customer')">
+Customer Mode
+</button>
+<button class="secondary"
+onclick="show('login')">
+Admin Login
+</button>
+</div>
+
+<div class="card hidden" id="login">
+<h3>Admin Login</h3>
+<input id="password" type="password"
+placeholder="Admin Password">
+<button onclick="login()">Login</button>
+<button class="secondary"
+onclick="show('home')">Back</button>
+</div>
+
+<div class="card hidden" id="admin">
+<h3>Admin Dashboard</h3>
 
 <label>Phone Model</label>
-<input id="phone" placeholder="e.g. iPhone 13">
+<input id="phone" placeholder="iPhone 13">
 
-<label>Parts Price (RM)</label>
-<input id="parts" type="number" placeholder="0">
+<label>Repair Service</label>
+<input id="service" placeholder="Screen Replacement">
+
+<label>Parts Cost (RM)</label>
+<input id="parts" type="number" value="0">
 
 <label>Delivery Fee (RM)</label>
-<input id="delivery" type="number" placeholder="0">
+<input id="delivery" type="number" value="0">
 
 <label>Labour Fee (RM)</label>
-<input id="labour" type="number" placeholder="0">
+<input id="labour" type="number" value="0">
 
 <label>Extra Cost (RM)</label>
-<input id="extra" type="number" placeholder="0">
+<input id="extra" type="number" value="0">
 
 <label>Profit (RM)</label>
-<input id="profit" type="number" placeholder="0">
+<input id="profit" type="number" value="0">
 
-<button onclick="calculate()">Calculate Price</button>
+<button onclick="calculate()">
+Calculate Price
+</button>
 
-<h3>Total Price</h3>
-<div class="result" id="result">RM 0.00</div>
+<h3>Total Customer Price</h3>
+<div class="green" id="total">RM 0.00</div>
+
+<h3>Admin Cost Details</h3>
+<div id="details">No calculation yet</div>
+
+<button onclick="publish()">Publish Quotation</button>
+<button class="secondary"
+onclick="changePassword()">Change Password</button>
+<button class="secondary"
+onclick="show('home')">Logout</button>
 </div>
 
-<div class="card">
+<div class="card hidden" id="customer">
 <h3>Customer Quotation</h3>
-<div id="quote">No quotation yet.</div>
-<button onclick="copyQuote()">Copy Quotation</button>
+<p>Phone: <span id="cphone">Not available</span></p>
+<p>Service: <span id="cservice">Not available</span></p>
+<h2 class="green" id="ctotal">RM 0.00</h2>
+<p id="status">No quotation available.</p>
+<button onclick="show('home')">Back</button>
 </div>
+
 </div>
 
 <script>
-function calculate() {
- const phone = document.getElementById("phone").value || "Phone";
- const parts = Number(document.getElementById("parts").value) || 0;
- const delivery = Number(document.getElementById("delivery").value) || 0;
- const labour = Number(document.getElementById("labour").value) || 0;
- const extra = Number(document.getElementById("extra").value) || 0;
- const profit = Number(document.getElementById("profit").value) || 0;
+let adminPassword = "1234";
+let calculated = false;
 
- const total = parts + delivery + labour + extra + profit;
-
- document.getElementById("result").innerText =
- "RM " + total.toFixed(2);
-
- document.getElementById("quote").innerText =
- "PhoneFix Malaysia\nPhone: " + phone +
- "\nParts: RM " + parts.toFixed(2) +
- "\nDelivery: RM " + delivery.toFixed(2) +
- "\nLabour: RM " + labour.toFixed(2) +
- "\nExtra: RM " + extra.toFixed(2) +
- "\nProfit: RM " + profit.toFixed(2) +
- "\nTotal: RM " + total.toFixed(2);
+function show(id){
+ document.querySelectorAll('.card').forEach(
+  x=>x.classList.add('hidden')
+ );
+ document.getElementById(id).classList.remove('hidden');
 }
 
-function copyQuote() {
- const text = document.getElementById("quote").innerText;
- navigator.clipboard.writeText(text)
- .then(() => alert("Quotation Copied!"))
- .catch(() => alert("Please copy manually."));
+function login(){
+ if(document.getElementById('password').value
+ === adminPassword){
+  show('admin');
+ }else{
+  alert('Wrong Password');
+ }
+}
+
+function calculate(){
+ const p = Number(document.getElementById('parts').value)||0;
+ const d = Number(document.getElementById('delivery').value)||0;
+ const l = Number(document.getElementById('labour').value)||0;
+ const e = Number(document.getElementById('extra').value)||0;
+ const f = Number(document.getElementById('profit').value)||0;
+
+ const total = p+d+l+e+f;
+
+ document.getElementById('total').innerText =
+ 'RM '+total.toFixed(2);
+
+ document.getElementById('details').innerText =
+ 'Parts: RM '+p.toFixed(2)+
+ '\nDelivery: RM '+d.toFixed(2)+
+ '\nLabour: RM '+l.toFixed(2)+
+ '\nExtra: RM '+e.toFixed(2)+
+ '\nProfit: RM '+f.toFixed(2);
+
+ calculated = true;
+}
+
+function publish(){
+ if(!calculated){
+  alert('Calculate price first');
+  return;
+ }
+
+ document.getElementById('cphone').innerText =
+ document.getElementById('phone').value;
+
+ document.getElementById('cservice').innerText =
+ document.getElementById('service').value;
+
+ document.getElementById('ctotal').innerText =
+ document.getElementById('total').innerText;
+
+ document.getElementById('status').innerText =
+ 'Quotation Ready';
+
+ alert('Quotation Published');
+}
+
+function changePassword(){
+ const oldPass = prompt('Current Password');
+ if(oldPass !== adminPassword){
+  alert('Wrong Password');
+  return;
+ }
+ const newPass = prompt('New Password');
+ if(newPass && newPass.length >= 4){
+  adminPassword = newPass;
+  alert('Password changed for this session');
+ }
 }
 </script>
 </body>
