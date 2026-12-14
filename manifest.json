@@ -3,16 +3,7 @@
   "id": "/LB-Phone-care/",
   "name": "LB Phone Fix",
   "short_name": "LB Phone Fix",
-  "start_url": "/LB-Phone-care/",
-  "scope": "/LB-Phone-care/",
-  "display": "standalone",
-  "orientation": "any",
-  "theme_color": "#1565c0",
-  
-{
-  "id": "/LB-Phone-care/",
-  "name": "LB Phone Fix",
-  "short_name": "LB Phone Fix",
+  "description": "LB Phone Fix - Mobile Phone Repair and Parts Service",
   "start_url": "/LB-Phone-care/",
   "scope": "/LB-Phone-care/",
   "display": "standalone",
@@ -27,4 +18,3 @@
     }
   ]
 }
-
