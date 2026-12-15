@@ -162,4 +162,10 @@ function sendWhatsAppQuote(){
  $('selectedRequest').innerHTML=`<div class="price">RM ${total.toFixed(2)}</div><div class="hint">${t('confirm')}</div>`;
 }
 function changePassword(){const old=prompt(t('oldPass'));if(old!==(localStorage.getItem(PASS)||'1234')){alert(t('wrongPass'));return}const next=prompt(t('newPass'));if(next&&next.length>=4){localStorage.setItem(PASS,next);alert(t('changed'))}}
-function logout(){selectedId
+function logout(){selectedId=null;show('home')}
+function setLanguage(){currentLang=$('language').value;const map={tagline:'tagline',welcome:'welcome',intro:'intro',customerBtn:'customer',adminBtn:'admin',requestTitle:'request',brandLabel:'brand',modelLabel:'model',phoneLabel:'phone',issueLabel:'issue',frontLabel:'front',backLabel:'back',photoHint:'photo',notesLabel:'notes',submitBtn:'submit',receivedTitle:'received',receivedText:'receivedText',loginTitle:'login',passwordLabel:'password',loginBtn:'login',dashboardTitle:'dashboard',adminHint:'adminHint',quoteTitle:'quote',partsLabel:'parts',labourLabel:'labour',deliveryLabel:'delivery',calculateBtn:'calculate',publishBtn:'publish',whatsappBtn:'whatsapp',changePasswordBtn:'change',logoutBtn:'logout',backHome1:'back',backHome2:'home',backHome3:'back'};Object.entries(map).forEach(([id,k])=>$(id).textContent=t(k));$('brand').options[0].text=t('selectBrand');if(!$('brand').value)$('model').options[0].text=t('selectFirst');}
+$('language').addEventListener('change',setLanguage);
+initBrands();setLanguage();
+if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/LB-Phone-care/sw.js').catch(e=>console.log('Service worker:',e)))}
+</script>
+</body></html>
