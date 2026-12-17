@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#0b1220">
 <meta name="description" content="LB Phone Fix - Phone repair request and quotation">
 <title>LB Phone Fix</title>
-<link rel="manifest" href="/LB-Phone-care/manifest.json">
 <style>
 :root{--bg:#091321;--panel:#14243a;--panel2:#0e1b2c;--line:#2b405b;--cyan:#20c9f3;--muted:#a9b8ca;--green:#4ee0a0}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1b30,#080f1b 65%);color:#f5f8fc;font:16px Arial,sans-serif;min-height:100vh}
@@ -15,12 +14,11 @@ header h1{margin:0;color:var(--cyan);letter-spacing:1.5px}header p{color:var(--m
 .wrap{max-width:680px;margin:auto;padding:16px}.card{background:var(--panel);border:1px solid #203650;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 10px 28px #0003}
 h2,h3{color:#54d8fa;margin:0 0 14px}.muted,.hint{color:var(--muted);font-size:13px;line-height:1.5}
 label{display:block;font-weight:700;margin:13px 0 7px}input,select,textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:#fff;font:inherit}
-input[type=file]{padding:10px}input[type=checkbox]{width:auto;accent-color:var(--cyan);margin:0 9px 0 0}
+input[type=checkbox]{width:auto;accent-color:var(--cyan);margin:0 9px 0 0}
 button{width:100%;padding:14px;border:0;border-radius:10px;background:var(--cyan);color:#071522;font-weight:700;font-size:15px;margin:7px 0;cursor:pointer}
 button.secondary{background:#31465f;color:#fff}button.danger{background:#743c49;color:#fff}
 .hidden{display:none!important}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.issues{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:8px}
 .issue{display:flex;align-items:center;padding:12px;background:#0e1b2c;border:1px solid var(--line);border-radius:9px;font-size:14px}
-.preview{display:flex;gap:10px;flex-wrap:wrap}.preview img{width:110px;height:110px;object-fit:cover;border-radius:9px;border:1px solid var(--line)}
 .price{font-size:30px;font-weight:800;color:var(--green);margin:8px 0}.request{border:1px solid var(--line);padding:13px;border-radius:11px;margin:10px 0;background:#0e1b2c}
 .request strong{color:#fff}.status{display:inline-block;padding:5px 9px;border-radius:20px;background:#334a62;color:#fff;font-size:12px}
 .row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #263b54}.lang{max-width:150px;margin:0 auto 10px}
@@ -36,79 +34,72 @@ button.secondary{background:#31465f;color:#fff}button.danger{background:#743c49;
 <button id="customerBtn" onclick="show('customer')">Customer / Repair Request</button>
 <button class="secondary" id="adminBtn" onclick="show('login')">Admin Login</button>
 </section>
-
 <section class="card hidden" id="customer">
 <h2 id="requestTitle">Repair Request</h2>
 <form id="requestForm">
-<label for="brand" id="brandLabel">Phone Brand</label>
-<select id="brand" required><option value="">Select brand</option></select>
-<label for="model" id="modelLabel">Phone Model</label>
-<select id="model" required disabled><option value="">Select brand first</option></select>
-<label for="customerPhone" id="phoneLabel">Your Phone Number (WhatsApp)</label>
-<input id="customerPhone" type="tel" placeholder="e.g. 01X-XXXXXXX" required>
+<label for="brand" id="brandLabel">Phone Brand</label><select id="brand" required><option value="">Select brand</option></select>
+<label for="model" id="modelLabel">Phone Model</label><select id="model" required disabled><option value="">Select brand first</option></select>
+<label for="customerPhone" id="phoneLabel">Your Phone Number (WhatsApp)</label><input id="customerPhone" type="tel" placeholder="e.g. 01X-XXXXXXX" required>
 <label id="issueLabel">Select repair issue(s) / error(s)</label>
 <div class="issues" id="issues">
-<label class="issue"><input type="checkbox" value="Screen">Screen</label>
-<label class="issue"><input type="checkbox" value="Battery">Battery</label>
-<label class="issue"><input type="checkbox" value="Camera">Camera</label>
-<label class="issue"><input type="checkbox" value="Charging Port">Charging Port</label>
-<label class="issue"><input type="checkbox" value="Back Glass">Back Glass</label>
-<label class="issue"><input type="checkbox" value="Speaker">Speaker</label>
-<label class="issue"><input type="checkbox" value="Microphone">Microphone</label>
-<label class="issue"><input type="checkbox" value="Other">Other</label>
+<label class="issue"><input type="checkbox" value="Screen">Screen</label><label class="issue"><input type="checkbox" value="Battery">Battery</label>
+<label class="issue"><input type="checkbox" value="Camera">Camera</label><label class="issue"><input type="checkbox" value="Charging Port">Charging Port</label>
+<label class="issue"><input type="checkbox" value="Back Glass">Back Glass</label><label class="issue"><input type="checkbox" value="Speaker">Speaker</label>
+<label class="issue"><input type="checkbox" value="Microphone">Microphone</label><label class="issue"><input type="checkbox" value="Other">Other</label>
 </div>
-<div class="grid">
-<div><label for="frontPhoto" id="frontLabel">Front Photo (optional)</label><input id="frontPhoto" type="file" accept="image/*" capture="environment"></div>
-<div><label for="backPhoto" id="backLabel">Back Photo (optional)</label><input id="backPhoto" type="file" accept="image/*" capture="environment"></div>
-</div>
-<p class="hint" id="photoHint">Photos are optional. Please upload clear photos of the front and back if possible.</p>
-<div class="preview" id="photoPreview"></div>
 <label for="notes" id="notesLabel">Additional details (optional)</label><textarea id="notes" rows="3" placeholder="Describe the problem..."></textarea>
+<p class="hint" id="photoHint">Please send phone photos separately via WhatsApp for now. Photo upload will be added after Firebase Storage is configured.</p>
 <button type="submit" id="submitBtn">Submit Repair Request</button>
 </form>
-<div id="submitMessage" class="hint"></div>
-<button class="secondary" onclick="show('home')" id="backHome1">Back</button>
+<div id="submitMessage" class="hint"></div><button class="secondary" onclick="show('home')" id="backHome1">Back</button>
 </section>
-
 <section class="card hidden" id="confirmation">
-<h2 id="receivedTitle">Request received</h2>
-<p id="receivedText">Your repair request has been saved on this device. Please contact the shop to confirm.</p>
-<div id="receivedSummary"></div>
-<button onclick="show('home')" id="backHome2">Home</button>
+<h2 id="receivedTitle">Request received</h2><p id="receivedText">Your repair request has been sent to LB Phone Fix.</p>
+<div id="receivedSummary"></div><button onclick="show('home')" id="backHome2">Home</button>
 </section>
-
 <section class="card hidden" id="login">
 <h2 id="loginTitle">Admin Login</h2>
-<label for="password" id="passwordLabel">Password</label><input id="password" type="password" placeholder="Enter admin password">
+<p class="hint">Admin email: zawa12679@gmail.com</p>
+<label for="email" id="emailLabel">Admin Email</label><input id="email" type="email" value="zawa12679@gmail.com" autocomplete="username">
+<label for="password" id="passwordLabel">Password</label><input id="password" type="password" placeholder="Firebase Authentication password" autocomplete="current-password">
 <button onclick="login()" id="loginBtn">Login</button><button class="secondary" onclick="show('home')" id="backHome3">Back</button>
-<p class="hint">Default demo password: 1234. Change it after first login. This front-end password is not secure for a public business system.</p>
+<p class="hint" id="loginHint">Use the admin account created in Firebase Authentication. This is not the old demo password 1234.</p>
 </section>
-
 <section class="card hidden" id="admin">
-<h2 id="dashboardTitle">Admin Dashboard</h2>
-<p class="hint" id="adminHint">Review requests, enter parts cost and repair fee, then publish one estimated total. Customers do not see the cost breakdown.</p>
-<div id="requestList"></div>
+<h2 id="dashboardTitle">Admin Dashboard</h2><p class="hint" id="adminHint">Customer requests update live. Enter costs to publish an estimated total.</p>
+<div id="connectionStatus" class="hint">Connecting...</div><div id="requestList"></div>
 <div class="request">
-<h3 id="quoteTitle">Quotation calculator</h3>
-<div id="selectedRequest" class="hint">Select a customer request above.</div>
+<h3 id="quoteTitle">Quotation calculator</h3><div id="selectedRequest" class="hint">Select a customer request above.</div>
 <label for="parts" id="partsLabel">Parts cost (RM)</label><input id="parts" type="number" min="0" step="0.01" value="0">
 <label for="labour" id="labourLabel">Repair / labour fee (RM)</label><input id="labour" type="number" min="0" step="0.01" value="0">
-<div class="row"><span id="deliveryLabel">Delivery fee (fixed)</span><strong>RM 10.00</strong></div>
-<div class="hint">Total = parts cost + RM10 delivery + repair fee</div>
+<div class="row"><span id="deliveryLabel">Delivery fee (fixed)</span><strong>RM 10.00</strong></div><div class="hint">Total = parts cost + RM10 delivery + repair fee</div>
 <div class="price" id="adminTotal">RM 10.00</div>
-<button onclick="calculateQuote()" id="calculateBtn">Calculate estimate</button>
-<button onclick="publishQuote()" id="publishBtn">Publish estimate</button>
+<button onclick="calculateQuote()" id="calculateBtn">Calculate estimate</button><button onclick="publishQuote()" id="publishBtn">Publish estimate</button>
 <button class="secondary" onclick="sendWhatsAppQuote()" id="whatsappBtn">Send quotation via WhatsApp</button>
 </div>
-<button class="secondary" onclick="changePassword()" id="changePasswordBtn">Change Password</button>
 <button class="danger" onclick="logout()" id="logoutBtn">Logout</button>
 </section>
 </main>
-<script>
-const $=id=>document.getElementById(id);
-const STORE='lbpf_requests_v2', PASS='lbpf_admin_password';
-let selectedId=null, currentLang='en';
-const models={
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, updateDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA59EUSvjyWTSRuo_0PZatL5NWrYOfb_lw",
+  authDomain: "lb-phone-fix.firebaseapp.com",
+  projectId: "lb-phone-fix",
+  storageBucket: "lb-phone-fix.firebasestorage.app",
+  messagingSenderId: "3701240512",
+  appId: "1:3701240512:web:cb5f09ecf497a5247eb325",
+  measurementId: "G-CJVB1G09KN"
+};
+const ADMIN_EMAIL = "zawa12679@gmail.com";
+const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
+const $ = id => document.getElementById(id);
+let selectedId = null, selectedPhone = "", liveUnsubscribe = null, currentLang = "en", latestRequests = [];
+
+const models = {
  iPhone:['iPhone 11','iPhone 11 Pro','iPhone 11 Pro Max','iPhone 12','iPhone 12 mini','iPhone 12 Pro','iPhone 12 Pro Max','iPhone 13','iPhone 13 mini','iPhone 13 Pro','iPhone 13 Pro Max','iPhone 14','iPhone 14 Plus','iPhone 14 Pro','iPhone 14 Pro Max','iPhone 15','iPhone 15 Plus','iPhone 15 Pro','iPhone 15 Pro Max','iPhone 16','iPhone 16 Plus','iPhone 16 Pro','iPhone 16 Pro Max','Other'],
  Samsung:['Galaxy A05','Galaxy A05s','Galaxy A15','Galaxy A25','Galaxy A35','Galaxy A55','Galaxy S21','Galaxy S21+','Galaxy S21 Ultra','Galaxy S22','Galaxy S22+','Galaxy S22 Ultra','Galaxy S23','Galaxy S23+','Galaxy S23 Ultra','Galaxy S24','Galaxy S24+','Galaxy S24 Ultra','Galaxy Z Flip','Galaxy Z Fold','Other'],
  OPPO:['A16','A17','A18','A38','A58','A78','Reno 8','Reno 10','Reno 11','Reno 12','Find X series','Other'],
@@ -117,55 +108,90 @@ const models={
  Huawei:['P30','P40','P50','P60','Nova 9','Nova 10','Nova 11','Nova 12','Mate series','Other'],
  Other:['Other / Not listed']
 };
-const translations={
- en:{tagline:'Phone Repair & Parts Service',welcome:'Welcome to LB Phone Fix',intro:'Send your phone details and repair request. We will review it and provide an estimated quotation.',customer:'Customer / Repair Request',admin:'Admin Login',request:'Repair Request',brand:'Phone Brand',model:'Phone Model',phone:'Your Phone Number (WhatsApp)',issue:'Select repair issue(s) / error(s)',front:'Front Photo (optional)',back:'Back Photo (optional)',photo:'Photos are optional. Please upload clear photos of the front and back if possible.',notes:'Additional details (optional)',submit:'Submit Repair Request',received:'Request received',receivedText:'Your repair request has been saved on this device. Please contact the shop to confirm.',login:'Admin Login',password:'Password',dashboard:'Admin Dashboard',adminHint:'Review requests, enter parts cost and repair fee, then publish one estimated total. Customers do not see the cost breakdown.',quote:'Quotation calculator',parts:'Parts cost (RM)',labour:'Repair / labour fee (RM)',delivery:'Delivery fee (fixed)',calculate:'Calculate estimate',publish:'Publish estimate',change:'Change Password',logout:'Logout',back:'Back',home:'Home',selectBrand:'Select brand',selectFirst:'Select brand first',empty:'No repair requests yet.',estimate:'Estimated repair price',pending:'Pending review',quoted:'Estimate published',badPhone:'Please enter a valid phone number.',chooseIssue:'Please select at least one repair issue.',badCost:'Enter valid non-negative costs.',published:'Estimated quotation published.',whatsapp:'Send quotation via WhatsApp',needCalc:'Calculate the estimate first.',oldPass:'Enter current password',newPass:'Enter new password (minimum 4 characters)',wrongPass:'Incorrect password',changed:'Password changed for this browser.',requestId:'Request ID',status:'Status',issues:'Issues',customerPhone:'Customer phone',details:'Details',selectRequest:'Select a customer request above.',confirm:'Please contact LB Phone Fix to confirm final price and parts availability. This is an estimate only.'},
- my:{tagline:'ဖုန်းပြုပြင်ခြင်းနှင့် အပိုပစ္စည်းဝန်ဆောင်မှု',welcome:'LB Phone Fix မှ ကြိုဆိုပါတယ်',intro:'ဖုန်းအချက်အလက်နှင့် ပြုပြင်လိုသည့်အကြောင်းအရာ ပေးပို့ပါ။ စစ်ဆေးပြီး ခန့်မှန်းဈေးနှုန်း ပြန်လည်ပေးပါမည်။',customer:'Customer / ပြုပြင်ရန်တင်ရန်',admin:'Admin ဝင်ရန်',request:'ပြုပြင်ရန် တောင်းဆိုချက်',brand:'ဖုန်း Brand',model:'ဖုန်း Model',phone:'Customer ဖုန်းနံပါတ် (WhatsApp)',issue:'ပြုပြင်လိုသည့် Error များ ရွေးပါ',front:'ဖုန်းရှေ့ပုံ (မဖြစ်မနေမဟုတ်)',back:'ဖုန်းနောက်ပုံ (မဖြစ်မနေမဟုတ်)',photo:'ဓာတ်ပုံတင်ခြင်း မဖြစ်မနေမဟုတ်ပါ။ ရှေ့/နောက်ပုံ ကြည်လင်စွာ တင်ပေးပါ။',notes:'အခြားအသေးစိတ် (မဖြစ်မနေမဟုတ်)',submit:'ပြုပြင်ရန် ပေးပို့မည်',received:'တောင်းဆိုချက် လက်ခံရရှိပါပြီ',receivedText:'ဤစက်တွင် သိမ်းဆည်းထားပါသည်။ နောက်ဆုံးဈေးနှုန်း အတည်ပြုရန် ဆိုင်သို့ ဆက်သွယ်ပါ။',login:'Admin ဝင်ရန်',password:'စကားဝှက်',dashboard:'Admin Dashboard',adminHint:'တောင်းဆိုချက်များကို စစ်ဆေးပြီး အပိုပစ္စည်းဖိုးနှင့် ပြုပြင်ခ ထည့်ပါ။ Customer က စုစုပေါင်းခန့်မှန်းဈေးတစ်ခုတည်းကိုသာ မြင်ရပါမည်။',quote:'ဈေးနှုန်းတွက်ရန်',parts:'အပိုပစ္စည်းဖိုး (RM)',labour:'ပြုပြင်ခ / လုပ်အားခ (RM)',delivery:'ပို့ဆောင်ခ (သတ်မှတ်)',calculate:'ခန့်မှန်းဈေးတွက်မည်',publish:'ခန့်မှန်းဈေး ထုတ်ပြန်မည်',change:'စကားဝှက်ပြောင်းရန်',logout:'ထွက်ရန်',back:'နောက်သို့',home:'ပင်မစာမျက်နှာ',selectBrand:'Brand ရွေးပါ',selectFirst:'အရင်ဆုံး Brand ရွေးပါ',empty:'ပြုပြင်ရန် တောင်းဆိုချက် မရှိသေးပါ။',estimate:'ခန့်မှန်းပြုပြင်ခ',pending:'စစ်ဆေးရန်ကျန်',quoted:'ခန့်မှန်းဈေး ထုတ်ပြန်ပြီး',badPhone:'မှန်ကန်သော ဖုန်းနံပါတ် ထည့်ပါ။',chooseIssue:'ပြုပြင်လိုသည့် Error အနည်းဆုံးတစ်ခု ရွေးပါ။',badCost:'မှန်ကန်သော ကုန်ကျစရိတ် ထည့်ပါ။',published:'ခန့်မှန်းဈေးနှုန်း ထုတ်ပြန်ပြီးပါပြီ။',whatsapp:'WhatsApp မှ ဈေးနှုန်းပို့မည်',needCalc:'အရင်ဆုံး ဈေးနှုန်းတွက်ပါ။',oldPass:'လက်ရှိစကားဝှက် ထည့်ပါ',newPass:'စကားဝှက်အသစ် ထည့်ပါ (အနည်းဆုံး ၄ လုံး)',wrongPass:'စကားဝှက် မမှန်ပါ',changed:'ဤ Browser အတွက် စကားဝှက် ပြောင်းပြီးပါပြီ။',requestId:'တောင်းဆိုချက် ID',status:'အခြေအနေ',issues:'Error များ',customerPhone:'Customer ဖုန်း',details:'အသေးစိတ်',selectRequest:'အပေါ်မှ Customer တောင်းဆိုချက်တစ်ခု ရွေးပါ။',confirm:'နောက်ဆုံးဈေးနှုန်းနှင့် ပစ္စည်းရှိ/မရှိကို LB Phone Fix ထံ အတည်ပြုပါ။ ဤဈေးနှုန်းသည် ခန့်မှန်းဈေးသာ ဖြစ်သည်။'}
+const tr = {
+ en:{tagline:'Phone Repair & Parts Service',welcome:'Welcome to LB Phone Fix',intro:'Send your phone details and repair request. We will review it and provide an estimated quotation.',customer:'Customer / Repair Request',admin:'Admin Login',request:'Repair Request',brand:'Phone Brand',model:'Phone Model',phone:'Your Phone Number (WhatsApp)',issue:'Select repair issue(s) / error(s)',notes:'Additional details (optional)',submit:'Submit Repair Request',received:'Request received',receivedText:'Your repair request has been sent to LB Phone Fix.',email:'Admin Email',password:'Password',login:'Login',dashboard:'Admin Dashboard',adminHint:'Customer requests update live. Enter costs to publish an estimated total.',quote:'Quotation calculator',parts:'Parts cost (RM)',labour:'Repair / labour fee (RM)',delivery:'Delivery fee (fixed)',calculate:'Calculate estimate',publish:'Publish estimate',logout:'Logout',back:'Back',home:'Home',selectBrand:'Select brand',selectFirst:'Select brand first',empty:'No repair requests yet.',pending:'Pending review',quoted:'Estimate published',badPhone:'Please enter a valid phone number.',chooseIssue:'Please select at least one repair issue.',sent:'Your repair request was submitted successfully.',badCost:'Enter valid non-negative costs.',published:'Estimated quotation published.',whatsapp:'Send quotation via WhatsApp',needCalc:'Select a request and enter valid costs first.',wrongAdmin:'This account is not authorized as the admin.',loginHint:'Use the admin account created in Firebase Authentication. This is not the old demo password 1234.',photo:'Please send phone photos separately via WhatsApp for now. Photo upload will be added after Firebase Storage is configured.',requestId:'Request ID',status:'Status',issues:'Issues',customerPhone:'Customer phone',details:'Details',selectRequest:'Select a customer request above.',confirm:'Estimate only. Confirm final price and parts availability with the shop.',connection:'Live connection active.',noConnection:'Could not load orders. Check Firebase Rules and admin login.'},
+ my:{tagline:'ဖုန်းပြုပြင်ခြင်းနှင့် အပိုပစ္စည်းဝန်ဆောင်မှု',welcome:'LB Phone Fix မှ ကြိုဆိုပါတယ်',intro:'ဖုန်းအချက်အလက်နှင့် ပြုပြင်လိုသည့်အကြောင်းအရာ ပေးပို့ပါ။ စစ်ဆေးပြီး ခန့်မှန်းဈေးနှုန်း ပြန်ပေးပါမည်။',customer:'Customer / ပြုပြင်ရန်တင်ရန်',admin:'Admin ဝင်ရန်',request:'ပြုပြင်ရန် တောင်းဆိုချက်',brand:'ဖုန်း Brand',model:'ဖုန်း Model',phone:'Customer ဖုန်းနံပါတ် (WhatsApp)',issue:'ပြုပြင်လိုသည့် Error များ ရွေးပါ',notes:'အခြားအသေးစိတ် (မဖြစ်မနေမဟုတ်)',submit:'ပြုပြင်ရန် ပေးပို့မည်',received:'တောင်းဆိုချက် လက်ခံရရှိပါပြီ',receivedText:'သင့် Order ကို LB Phone Fix ထံ ပေးပို့ပြီးပါပြီ။',email:'Admin Gmail',password:'စကားဝှက်',login:'ဝင်မည်',dashboard:'Admin Dashboard',adminHint:'Customer Order များကို အချိန်နှင့်တပြေးညီ ပြသပါမည်။ ခန့်မှန်းဈေးတွက်ပြီး ထုတ်ပြန်နိုင်ပါသည်။',quote:'ဈေးနှုန်းတွက်ရန်',parts:'အပိုပစ္စည်းဖိုး (RM)',labour:'ပြုပြင်ခ / လုပ်အားခ (RM)',delivery:'ပို့ဆောင်ခ (သတ်မှတ်)',calculate:'ခန့်မှန်းဈေးတွက်မည်',publish:'ခန့်မှန်းဈေး ထုတ်ပြန်မည်',logout:'ထွက်မည်',back:'နောက်သို့',home:'ပင်မစာမျက်နှာ',selectBrand:'Brand ရွေးပါ',selectFirst:'အရင်ဆုံး Brand ရွေးပါ',empty:'Order မရှိသေးပါ။',pending:'စစ်ဆေးရန်ကျန်',quoted:'ခန့်မှန်းဈေး ထုတ်ပြန်ပြီး',badPhone:'မှန်ကန်သော ဖုန်းနံပါတ် ထည့်ပါ။',chooseIssue:'ပြုပြင်လိုသည့် Error အနည်းဆုံးတစ်ခု ရွေးပါ။',sent:'Order ပေးပို့ပြီးပါပြီ။',badCost:'မှန်ကန်သော ကုန်ကျစရိတ် ထည့်ပါ။',published:'ခန့်မှန်းဈေး ထုတ်ပြန်ပြီးပါပြီ။',whatsapp:'WhatsApp မှ ဈေးနှုန်းပို့မည်',needCalc:'Order ရွေးပြီး ကုန်ကျစရိတ် မှန်ကန်စွာ ထည့်ပါ။',wrongAdmin:'ဒီ Gmail သည် Admin အဖြစ် ခွင့်ပြုထားခြင်းမရှိပါ။',loginHint:'Firebase Authentication တွင် ဖန်တီးထားသော Admin အကောင့်ကို သုံးပါ။ အရင် demo password 1234 မဟုတ်ပါ။',photo:'လောလောဆယ် ဖုန်းပုံများကို WhatsApp မှ သီးခြားပို့ပေးပါ။ Firebase Storage ပြင်ဆင်ပြီးမှ ပုံတင်စနစ် ထည့်နိုင်ပါမည်။',requestId:'Order ID',status:'အခြေအနေ',issues:'ပြုပြင်ရန်',customerPhone:'Customer ဖုန်း',details:'အသေးစိတ်',selectRequest:'အပေါ်မှ Order တစ်ခု ရွေးပါ။',confirm:'ဤဈေးနှုန်းသည် ခန့်မှန်းဈေးသာဖြစ်သည်။ နောက်ဆုံးဈေးနှုန်းနှင့် ပစ္စည်းရှိ/မရှိ ဆိုင်တွင် အတည်ပြုပါ။',connection:'Firebase ချိတ်ဆက်မှု အောင်မြင်ပါသည်။',noConnection:'Order မဖတ်နိုင်ပါ။ Firebase Rules နှင့် Admin Login ကို စစ်ပါ။'}
 };
-function t(k){return translations[currentLang][k]||translations.en[k]||k}
-function show(id){document.querySelectorAll('main>.card').forEach(x=>x.classList.add('hidden'));$(id).classList.remove('hidden');if(id==='admin')renderRequests()}
-function initBrands(){Object.keys(models).forEach(b=>{const o=document.createElement('option');o.value=b;o.textContent=b;$('brand').append(o)})}
-$('brand').addEventListener('change',()=>{const b=$('brand').value;$('model').innerHTML='<option value="">'+(b?'Select model':'Select brand first')+'</option>'; $('model').disabled=!b;(models[b]||[]).forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=m;$('model').append(o)})});
-function getRequests(){try{return JSON.parse(localStorage.getItem(STORE)||'[]')}catch(e){return []}}
-function saveRequests(a){localStorage.setItem(STORE,JSON.stringify(a))}
-function fileData(file){return new Promise((resolve,reject)=>{if(!file)return resolve('');if(file.size>2*1024*1024)return reject(new Error('Each photo must be 2MB or smaller.'));const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
-async function imagePreview(input){const f=input.files[0];if(!f)return;try{const data=await fileData(f);const img=document.createElement('img');img.src=data;img.alt='Selected phone photo';$('photoPreview').append(img)}catch(e){alert(e.message);input.value=''}}
-$('frontPhoto').addEventListener('change',()=>imagePreview($('frontPhoto')));$('backPhoto').addEventListener('change',()=>imagePreview($('backPhoto')));
-$('requestForm').addEventListener('submit',async e=>{e.preventDefault();const phone=$('customerPhone').value.trim();const issues=[...document.querySelectorAll('#issues input:checked')].map(x=>x.value);if(!/^[+0-9()\\s-]{7,20}$/.test(phone)){alert(t('badPhone'));return}if(!issues.length){alert(t('chooseIssue'));return}
-try{const front=await fileData($('frontPhoto').files[0]);const back=await fileData($('backPhoto').files[0]);const req={id:'LB'+Date.now().toString().slice(-8),brand:$('brand').value,model:$('model').value,phone,issues,front,back,notes:$('notes').value.trim(),created:new Date().toISOString(),status:'pending',total:null};const all=getRequests();all.unshift(req);saveRequests(all);$('receivedSummary').innerHTML='<div class="row"><span>'+t('requestId')+'</span><strong>'+req.id+'</strong></div><div class="row"><span>'+t('brand')+' / '+t('model')+'</span><strong>'+esc(req.brand+' '+req.model)+'</strong></div><div class="row"><span>'+t('issues')+'</span><strong>'+esc(issues.join(', '))+'</strong></div>'; $('requestForm').reset();$('model').disabled=true;$('model').innerHTML='<option value="">'+t('selectFirst')+'</option>';$('photoPreview').innerHTML='';show('confirmation')}catch(err){alert(err.message||'Could not save request. Please use smaller photos.') }});
-function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function login(){if($('password').value===(localStorage.getItem(PASS)||'1234')){$('password').value='';show('admin')}else alert(t('wrongPass'))}
-function renderRequests(){const list=getRequests();$('requestList').innerHTML=list.length?list.map(r=>`<div class="request"><div class="row"><strong>${esc(r.brand)} ${esc(r.model)}</strong><span class="status">${r.status==='quoted'?t('quoted'):t('pending')}</span></div><div class="hint">${t('requestId')}: ${esc(r.id)} · ${new Date(r.created).toLocaleString()}</div><div>${t('customerPhone')}: <strong>${esc(r.phone)}</strong></div><div>${t('issues')}: ${esc(r.issues.join(', '))}</div><button onclick="selectRequest('${r.id}')">Open request</button></div>`).join(''):`<p class="hint">${t('empty')}</p>`}
-function selectRequest(id){selectedId=id;const r=getRequests().find(x=>x.id===id);if(!r)return;$('selectedRequest').innerHTML=`<div><b>${esc(r.brand)} ${esc(r.model)}</b></div><div>${t('requestId')}: ${esc(r.id)}</div><div>${t('customerPhone')}: ${esc(r.phone)}</div><div>${t('issues')}: ${esc(r.issues.join(', '))}</div><div>${t('details')}: ${esc(r.notes||'-')}</div><div class="preview">${r.front?`<img src="${r.front}" alt="Front photo">`:''}${r.back?`<img src="${r.back}" alt="Back photo">`:''}</div>`;$('parts').value='0';$('labour').value='0';$('adminTotal').textContent='RM 10.00'}
-function calculateQuote(){const p=Number($('parts').value),l=Number($('labour').value);if($('parts').value===''||$('labour').value===''||!Number.isFinite(p)||!Number.isFinite(l)||p<0||l<0){alert(t('badCost'));return} $('adminTotal').textContent='RM '+(p+10+l).toFixed(2)}
-function publishQuote(){if(!selectedId){alert(t('selectRequest'));return}const p=Number($('parts').value),l=Number($('labour').value);if($('parts').value===''||$('labour').value===''||!Number.isFinite(p)||!Number.isFinite(l)||p<0||l<0){alert(t('badCost'));return}const all=getRequests(),r=all.find(x=>x.id===selectedId);if(!r)return;r.total=p+10+l;r.status='quoted';r.quotedAt=new Date().toISOString();saveRequests(all);renderRequests();$('selectedRequest').innerHTML=`<div class="price">RM ${r.total.toFixed(2)}</div><div class="hint">${t('confirm')}</div>`;alert(t('published'))}
-function sendWhatsAppQuote(){
- if(!selectedId){alert(t('selectRequest'));return}
- const p=Number($('parts').value),l=Number($('labour').value);
- if($('parts').value===''||$('labour').value===''||!Number.isFinite(p)||!Number.isFinite(l)||p<0||l<0){alert(t('badCost'));return}
- const all=getRequests(),r=all.find(x=>x.id===selectedId);if(!r)return;
- const total=p+10+l;r.total=total;r.status='quoted';r.quotedAt=new Date().toISOString();saveRequests(all);renderRequests();
- let recipient=String(r.phone||'').replace(/\D/g,'');
- if(recipient.startsWith('0'))recipient='60'+recipient.slice(1);
- if(!recipient.startsWith('60')&&recipient.length<=10)recipient='60'+recipient;
- const message=[
-  'Hello! This is LB Phone Fix.',
-  'Repair quotation (estimate only)',
-  'Request ID: '+r.id,
-  'Phone: '+r.brand+' '+r.model,
-  'Repair issue: '+r.issues.join(', '),
-  'Estimated total: RM '+total.toFixed(2)+' (includes RM10 delivery fee)',
-  'This is an estimate, not a guaranteed final price. Final price and spare-parts availability must be confirmed by the shop.',
-  'Shop WhatsApp: +601127836653',
-  'Thank you!'
- ].join('\n');
- window.open('https://wa.me/'+recipient+'?text='+encodeURIComponent(message),'_blank');
- $('selectedRequest').innerHTML=`<div class="price">RM ${total.toFixed(2)}</div><div class="hint">${t('confirm')}</div>`;
+const t = k => tr[currentLang][k] || tr.en[k] || k;
+function esc(s){return String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function show(id){document.querySelectorAll('main>.card').forEach(x=>x.classList.add('hidden'));$(id).classList.remove('hidden');if(id==='admin' && auth.currentUser) startLiveOrders();}
+window.show=show;
+
+function initBrands(){Object.keys(models).forEach(b=>{const o=document.createElement('option');o.value=b;o.textContent=b;$('brand').append(o);});}
+$('brand').addEventListener('change',()=>{const b=$('brand').value;$('model').innerHTML='<option value="">'+(b?t('selectModel')||'Select model':t('selectFirst'))+'</option>';$('model').disabled=!b;(models[b]||[]).forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=m;$('model').append(o);});});
+
+$('requestForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const phone=$('customerPhone').value.trim();
+ const issues=[...document.querySelectorAll('#issues input:checked')].map(x=>x.value);
+ if(!/^[+0-9()\s-]{7,20}$/.test(phone)){alert(t('badPhone'));return;}
+ if(!issues.length){alert(t('chooseIssue'));return;}
+ const btn=$('submitBtn');btn.disabled=true;btn.textContent=currentLang==='my'?'ပေးပို့နေသည်...':'Submitting...';
+ try{
+  const payload={brand:$('brand').value,model:$('model').value,phone,issues,notes:$('notes').value.trim(),createdAt:serverTimestamp(),status:'pending',total:null};
+  const ref=await addDoc(collection(db,'repairRequests'),payload);
+  $('receivedSummary').innerHTML='<div class="row"><span>'+t('requestId')+'</span><strong>'+esc(ref.id)+'</strong></div><div class="row"><span>'+t('brand')+' / '+t('model')+'</span><strong>'+esc(payload.brand+' '+payload.model)+'</strong></div><div class="row"><span>'+t('issues')+'</span><strong>'+esc(issues.join(', '))+'</strong></div>';
+  $('requestForm').reset();$('model').disabled=true;$('model').innerHTML='<option value="">'+t('selectFirst')+'</option>';show('confirmation');
+ }catch(err){console.error(err);alert('Order မပို့နိုင်ပါ: '+(err.code||err.message));}
+ finally{btn.disabled=false;btn.textContent=t('submit');}
+});
+
+window.login=async function(){
+ const email=$('email').value.trim().toLowerCase(), password=$('password').value;
+ if(email!==ADMIN_EMAIL){alert(t('wrongAdmin'));return;}
+ try{await signInWithEmailAndPassword(auth,email,password);$('password').value='';show('admin');startLiveOrders();}
+ catch(err){alert('Login မအောင်မြင်ပါ: '+(err.code||err.message));}
+};
+window.logout=async function(){if(liveUnsubscribe){liveUnsubscribe();liveUnsubscribe=null;}await signOut(auth);selectedId=null;show('home');};
+
+function startLiveOrders(){
+ if(!auth.currentUser || auth.currentUser.email?.toLowerCase()!==ADMIN_EMAIL)return;
+ if(liveUnsubscribe)liveUnsubscribe();
+ $('connectionStatus').textContent=t('connection');
+ const q=query(collection(db,'repairRequests'),orderBy('createdAt','desc'));
+ liveUnsubscribe=onSnapshot(q,snap=>{
+  latestRequests=snap.docs.map(d=>({id:d.id,...d.data()}));renderRequests();
+ },err=>{console.error(err);$('connectionStatus').textContent=t('noConnection')+' ('+err.code+')';});
 }
-function changePassword(){const old=prompt(t('oldPass'));if(old!==(localStorage.getItem(PASS)||'1234')){alert(t('wrongPass'));return}const next=prompt(t('newPass'));if(next&&next.length>=4){localStorage.setItem(PASS,next);alert(t('changed'))}}
-function logout(){selectedId=null;show('home')}
-function setLanguage(){currentLang=$('language').value;const map={tagline:'tagline',welcome:'welcome',intro:'intro',customerBtn:'customer',adminBtn:'admin',requestTitle:'request',brandLabel:'brand',modelLabel:'model',phoneLabel:'phone',issueLabel:'issue',frontLabel:'front',backLabel:'back',photoHint:'photo',notesLabel:'notes',submitBtn:'submit',receivedTitle:'received',receivedText:'receivedText',loginTitle:'login',passwordLabel:'password',loginBtn:'login',dashboardTitle:'dashboard',adminHint:'adminHint',quoteTitle:'quote',partsLabel:'parts',labourLabel:'labour',deliveryLabel:'delivery',calculateBtn:'calculate',publishBtn:'publish',whatsappBtn:'whatsapp',changePasswordBtn:'change',logoutBtn:'logout',backHome1:'back',backHome2:'home',backHome3:'back'};Object.entries(map).forEach(([id,k])=>$(id).textContent=t(k));$('brand').options[0].text=t('selectBrand');if(!$('brand').value)$('model').options[0].text=t('selectFirst');}
+function renderRequests(){
+ $('requestList').innerHTML=latestRequests.length?latestRequests.map(r=>`<div class="request"><div class="row"><strong>${esc(r.brand)} ${esc(r.model)}</strong><span class="status">${r.status==='quoted'?t('quoted'):t('pending')}</span></div><div class="hint">${t('requestId')}: ${esc(r.id)}</div><div>${t('customerPhone')}: <strong>${esc(r.phone)}</strong></div><div>${t('issues')}: ${esc((r.issues||[]).join(', '))}</div><button onclick="selectRequest('${esc(r.id)}')">Open request</button></div>`).join(''):`<p class="hint">${t('empty')}</p>`;
+}
+window.selectRequest=function(id){
+ selectedId=id;const r=latestRequests.find(x=>x.id===id);if(!r)return;selectedPhone=r.phone||'';
+ $('selectedRequest').innerHTML=`<div><b>${esc(r.brand)} ${esc(r.model)}</b></div><div>${t('requestId')}: ${esc(r.id)}</div><div>${t('customerPhone')}: ${esc(r.phone)}</div><div>${t('issues')}: ${esc((r.issues||[]).join(', '))}</div><div>${t('details')}: ${esc(r.notes||'-')}</div>`;
+ $('parts').value='0';$('labour').value='0';$('adminTotal').textContent='RM 10.00';
+};
+window.calculateQuote=function(){const p=Number($('parts').value),l=Number($('labour').value);if($('parts').value===''||$('labour').value===''||!Number.isFinite(p)||!Number.isFinite(l)||p<0||l<0){alert(t('badCost'));return;}$('adminTotal').textContent='RM '+(p+10+l).toFixed(2);};
+async function saveQuote(){
+ if(!selectedId){alert(t('selectRequest'));return null;}
+ const p=Number($('parts').value),l=Number($('labour').value);
+ if($('parts').value===''||$('labour').value===''||!Number.isFinite(p)||!Number.isFinite(l)||p<0||l<0){alert(t('badCost'));return null;}
+ const total=p+10+l;
+ await updateDoc(doc(db,'repairRequests',selectedId),{total,status:'quoted',quotedAt:serverTimestamp()});
+ return total;
+}
+window.publishQuote=async function(){try{const total=await saveQuote();if(total!==null){$('adminTotal').textContent='RM '+total.toFixed(2);alert(t('published'));}}catch(err){alert('ဈေးနှုန်း မသိမ်းနိုင်ပါ: '+(err.code||err.message));}};
+window.sendWhatsAppQuote=async function(){
+ try{
+  const total=await saveQuote();if(total===null)return;
+  const r=latestRequests.find(x=>x.id===selectedId);if(!r)return;
+  let recipient=String(r.phone||'').replace(/\D/g,'');if(recipient.startsWith('0'))recipient='60'+recipient.slice(1);if(!recipient.startsWith('60')&&recipient.length<=10)recipient='60'+recipient;
+  const message=['Hello! This is LB Phone Fix.','Repair quotation (estimate only)','Request ID: '+r.id,'Phone: '+r.brand+' '+r.model,'Repair issue: '+(r.issues||[]).join(', '),'Estimated total: RM '+total.toFixed(2)+' (includes RM10 delivery fee)','This is an estimate, not a guaranteed final price. Final price and spare-parts availability must be confirmed by the shop.','Shop WhatsApp: +601127836653','Thank you!'].join('\n');
+  window.open('https://wa.me/'+recipient+'?text='+encodeURIComponent(message),'_blank');
+ }catch(err){alert('WhatsApp မဖွင့်နိုင်ပါ: '+(err.code||err.message));}
+};
+
+function setLanguage(){
+ currentLang=$('language').value;
+ const map={tagline:'tagline',welcome:'welcome',intro:'intro',customerBtn:'customer',adminBtn:'admin',requestTitle:'request',brandLabel:'brand',modelLabel:'model',phoneLabel:'phone',issueLabel:'issue',notesLabel:'notes',submitBtn:'submit',receivedTitle:'received',receivedText:'receivedText',emailLabel:'email',passwordLabel:'password',loginTitle:'login',loginBtn:'login',dashboardTitle:'dashboard',adminHint:'adminHint',quoteTitle:'quote',partsLabel:'parts',labourLabel:'labour',deliveryLabel:'delivery',calculateBtn:'calculate',publishBtn:'publish',whatsappBtn:'whatsapp',logoutBtn:'logout',backHome1:'back',backHome2:'home',backHome3:'back',photoHint:'photo',loginHint:'loginHint'};
+ Object.entries(map).forEach(([id,k])=>{if($(id))$(id).textContent=t(k);});
+ $('brand').options[0].text=t('selectBrand');if(!$('brand').value)$('model').options[0].text=t('selectFirst');
+}
 $('language').addEventListener('change',setLanguage);
+onAuthStateChanged(auth,user=>{
+ if(user && user.email?.toLowerCase()===ADMIN_EMAIL){$('email').value=ADMIN_EMAIL;if(!$('admin').classList.contains('hidden'))startLiveOrders();}
+ else if(user){signOut(auth);}
+});
 initBrands();setLanguage();
-if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/LB-Phone-care/sw.js').catch(e=>console.log('Service worker:',e)))}
 </script>
 </body></html>
